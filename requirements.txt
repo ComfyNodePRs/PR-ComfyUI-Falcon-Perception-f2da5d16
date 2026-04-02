@@ -1,0 +1,5 @@
+torch>=2.5.0
+transformers
+einops
+pycocotools
+pillow

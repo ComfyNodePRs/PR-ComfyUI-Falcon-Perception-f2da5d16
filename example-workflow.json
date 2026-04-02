@@ -1,0 +1,384 @@
+{
+  "id": "f66005f4-7d64-4e96-9c2a-25f3002b8c01",
+  "revision": 0,
+  "last_node_id": 263,
+  "last_link_id": 579,
+  "nodes": [
+    {
+      "id": 258,
+      "type": "FalconPerceptionGenerate",
+      "pos": [
+        2813.212245646614,
+        221.6506830775362
+      ],
+      "size": [
+        400,
+        224
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "FALCON_PERCEPTION_MODEL",
+          "link": 575
+        },
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 576
+        },
+        {
+          "label": "query",
+          "name": "query",
+          "type": "STRING",
+          "widget": {
+            "name": "query"
+          },
+          "link": null
+        },
+        {
+          "label": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "widget": {
+            "name": "max_new_tokens"
+          },
+          "link": null
+        },
+        {
+          "label": "min_dimension",
+          "name": "min_dimension",
+          "type": "INT",
+          "widget": {
+            "name": "min_dimension"
+          },
+          "link": null
+        },
+        {
+          "label": "max_dimension",
+          "name": "max_dimension",
+          "type": "INT",
+          "widget": {
+            "name": "max_dimension"
+          },
+          "link": null
+        },
+        {
+          "label": "compile_model",
+          "name": "compile_model",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "compile_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "combined_mask",
+          "name": "combined_mask",
+          "type": "MASK",
+          "links": [
+            577
+          ]
+        },
+        {
+          "label": "individual_masks",
+          "name": "individual_masks",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "label": "info",
+          "name": "info",
+          "type": "STRING",
+          "links": [
+            579
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FalconPerceptionGenerate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "girl",
+        2048,
+        256,
+        1024,
+        false
+      ]
+    },
+    {
+      "id": 261,
+      "type": "MaskPreview",
+      "pos": [
+        3336.9531029466525,
+        158.98003809533952
+      ],
+      "size": [
+        140,
+        246.00000000000003
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "link": 577
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "MaskPreview",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 263,
+      "type": "ShowText|pysssss",
+      "pos": [
+        3299.2081695047605,
+        474.36970824025366
+      ],
+      "size": [
+        246.03986645571558,
+        92.9307665161723
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "link": 579
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "609f3afaa74b2f88ef9ce8d939626065e3247469",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [
+        "Image 0: Found 1 instances\n  Instance 0: xy={'x': 0.5738025415444771, 'y': 0.5112414467253177}, hw={'h': 0.9033597707748413, 'w': 0.48762091994285583}"
+      ]
+    },
+    {
+      "id": 259,
+      "type": "LoadFalconPerception",
+      "pos": [
+        2459.735435598382,
+        167.47390866246573
+      ],
+      "size": [
+        301.0337890625,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "model_name_or_path",
+          "name": "model_name_or_path",
+          "type": "STRING",
+          "widget": {
+            "name": "model_name_or_path"
+          },
+          "link": null
+        },
+        {
+          "label": "device",
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "FALCON_PERCEPTION_MODEL",
+          "links": [
+            575
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadFalconPerception",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Falcon-Perception\\model.safetensors",
+        "cuda"
+      ]
+    },
+    {
+      "id": 260,
+      "type": "LoadImage",
+      "pos": [
+        2470.2287468050326,
+        330.08275049803524
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "label": "upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            576
+          ]
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "#sdppp_variant": "default",
+        "#sdppp_simple_content": "canvas",
+        "#sdppp_simple_mask": "canvas",
+        "#sdppp_simple_boundary": "canvas",
+        "#sdppp_label": ""
+      },
+      "widgets_values": [
+        "0b269bcb2360ee241fee5a717ea56ad8.jpg",
+        "image"
+      ]
+    }
+  ],
+  "links": [
+    [
+      575,
+      259,
+      0,
+      258,
+      0,
+      "FALCON_PERCEPTION_MODEL"
+    ],
+    [
+      576,
+      260,
+      0,
+      258,
+      1,
+      "IMAGE"
+    ],
+    [
+      577,
+      258,
+      0,
+      261,
+      0,
+      "MASK"
+    ],
+    [
+      579,
+      258,
+      2,
+      263,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0219877116181326,
+      "offset": [
+        -1829.2234582957171,
+        48.44482824051269
+      ]
+    },
+    "frontendVersion": "1.42.8",
+    "node_versions": {
+      "comfy-core": "0.3.29"
+    },
+    "VHS_latentpreview": true,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "workflowRendererVersion": "LG"
+  },
+  "version": 0.4
+}
